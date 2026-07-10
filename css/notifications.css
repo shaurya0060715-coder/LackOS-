@@ -1,0 +1,68 @@
+/* Notifications */
+#notification-center {
+    position: fixed;
+    top: calc(var(--menubar-height) + 8px);
+    right: 8px;
+    width: 340px;
+    max-height: 500px;
+    background: var(--surface-menu);
+    backdrop-filter: var(--blur-menu);
+    -webkit-backdrop-filter: var(--blur-menu);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: 9500;
+    padding: 12px;
+    animation: notifSlide 0.25s var(--ease-out-expo);
+    overflow-y: auto;
+}
+@keyframes notifSlide {
+    from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.notif-item {
+    padding: 10px;
+    background: rgba(255,255,255,0.04);
+    border-radius: var(--radius-md);
+    margin-bottom: 8px;
+    border: 0.5px solid var(--border-medium);
+}
+.notif-item:last-child { margin-bottom: 0; }
+.notif-header {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 4px;
+}
+.notif-app-icon { width: 18px; height: 18px; border-radius: 4px; }
+.notif-app-name { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+.notif-time { font-size: 10px; color: var(--text-tertiary); margin-left: auto; }
+.notif-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.notif-body { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* Toast notification */
+.toast-notification {
+    position: fixed;
+    top: calc(var(--menubar-height) + 12px);
+    right: 12px;
+    width: 340px;
+    background: var(--surface-menu);
+    backdrop-filter: var(--blur-menu);
+    -webkit-backdrop-filter: var(--blur-menu);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    padding: 12px 14px;
+    z-index: 9800;
+    animation: toastIn 0.3s var(--spring-smooth);
+    display: flex; align-items: flex-start; gap: 10px;
+}
+.toast-notification.hiding {
+    animation: toastOut 0.25s var(--ease-out-expo) forwards;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(30px); }
+}

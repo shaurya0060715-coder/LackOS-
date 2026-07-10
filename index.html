@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LackOS</title>
+    <meta name="description" content="LackOS">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Pro+Display:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/menubar.css">
+    <link rel="stylesheet" href="css/dock.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/apps.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/contextmenu.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="css/launchpad.css">
+    <link rel="stylesheet" href="css/spotlight.css">
+    <link rel="stylesheet" href="css/controlcenter.css">
+    <link rel="stylesheet" href="css/liquidglass.css">
+</head>
+
+<body id="lackos-desktop">
+    <!-- Boot Screen -->
+    <div id="boot-screen">
+        <div class="boot-logo">
+            <img src="boot.png" width="80" height="80" class="boot-apple-logo" alt="Apple Logo" style="object-fit: contain;">
+        </div>
+        <div class="boot-progress">
+            <div class="boot-progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" style="display:none;">
+        <div class="login-time" id="login-time"></div>
+        <div class="login-date" id="login-date"></div>
+        <div class="login-user">
+            <div class="login-avatar" id="login-avatar">
+                <svg viewBox="0 0 80 80" width="80" height="80">
+                    <circle cx="40" cy="30" r="16" fill="rgba(255,255,255,0.8)" />
+                    <ellipse cx="40" cy="65" rx="24" ry="18" fill="rgba(255,255,255,0.8)" />
+                </svg>
+            </div>
+            <div class="login-username">User</div>
+            <div class="login-password-wrap">
+                <input type="password" id="login-password" class="login-password" placeholder="Enter Password"
+                    autofocus>
+                <button id="login-btn" class="login-submit">→</button>
+            </div>
+            <div class="login-hint">Press Enter or click → (any password works)</div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop" style="display:none;">
+        <!-- Wallpaper -->
+        <div id="wallpaper"></div>
+
+        <!-- Menu Bar -->
+        <header id="menubar">
+            <div class="menubar-left">
+                <div class="menu-item apple-menu" id="apple-menu-btn">
+                    <img src="boot.png" width="16" height="16" class="apple-logo-menu" alt="Apple Logo" style="object-fit: contain;">
+                </div>
+                <div class="menu-item app-name" id="menubar-app-name"><strong>Finder</strong></div>
+                <div class="menu-item" data-menu="file">File</div>
+                <div class="menu-item" data-menu="edit">Edit</div>
+                <div class="menu-item" data-menu="view">View</div>
+                <div class="menu-item" data-menu="go">Go</div>
+                <div class="menu-item" data-menu="window">Window</div>
+                <div class="menu-item" data-menu="help">Help</div>
+            </div>
+            <div class="menubar-right">
+                <div class="menubar-icon" id="control-center-btn" title="Control Center">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path d="M4 6h4v4H4zM10 6h4v4h-4zM16 6h4v4h-4zM4 14h4v4H4zM10 14h4v4h-4zM16 14h4v4h-4z"
+                            fill="currentColor" opacity="0.85" />
+                    </svg>
+                </div>
+                <div class="menubar-icon" id="wifi-icon" title="Wi-Fi">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path
+                            d="M12 18l-1.5-1.5C11 16 11.5 15.5 12 15.5s1 .5 1.5 1L12 18zm-3-3l-1.5-1.5c1.2-1.2 2.8-1.8 4.5-1.8s3.3.6 4.5 1.8L15 15c-.8-.8-1.8-1.2-3-1.2S10.8 14.2 10 15L9 15zm-3-3L4.5 7.5C7.5 4.5 9.6 3.2 12 3.2s4.5 1.3 7.5 4.3L18 9c-2.3-2.3-4-3.3-6-3.3S8.3 6.7 6 9z"
+                            fill="currentColor" opacity="0.85" />
+                    </svg>
+                </div>
+                <div class="menubar-icon" id="battery-icon" title="Battery">
+                    <svg viewBox="0 0 24 24" width="18" height="16">
+                        <rect x="2" y="7" width="18" height="10" rx="2" fill="none" stroke="currentColor"
+                            stroke-width="1.5" />
+                        <rect x="21" y="10" width="2" height="4" rx="1" fill="currentColor" opacity="0.6" />
+                        <rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor" opacity="0.7" />
+                    </svg>
+                </div>
+                <div class="menubar-icon" id="spotlight-btn" title="Spotlight">
+                    <svg viewBox="0 0 24 24" width="15" height="15">
+                        <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+                        <line x1="14.5" y1="14.5" x2="20" y2="20" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="menubar-text" id="menubar-clock"></div>
+            </div>
+        </header>
+
+        <!-- Desktop Icons Area -->
+        <div id="desktop-icons"></div>
+
+        <!-- Windows Container -->
+        <div id="windows-container"></div>
+
+        <!-- Dock -->
+        <div id="dock-wrapper">
+            <div id="dock">
+                <div class="dock-item" data-app="finder" data-tooltip="Finder">
+                    <div class="dock-icon" id="dock-finder"></div>
+                    <div class="dock-dot active"></div>
+                </div>
+                <div class="dock-item" data-app="launchpad" data-tooltip="Launchpad">
+                    <div class="dock-icon" id="dock-launchpad"></div>
+                </div>
+                <div class="dock-separator"></div>
+                <div class="dock-item" data-app="safari" data-tooltip="Safari">
+                    <div class="dock-icon" id="dock-safari"></div>
+                </div>
+                <div class="dock-item" data-app="messages" data-tooltip="Messages">
+                    <div class="dock-icon" id="dock-messages"></div>
+                </div>
+                <div class="dock-item" data-app="mail" data-tooltip="Mail">
+                    <div class="dock-icon" id="dock-mail"></div>
+                </div>
+                <div class="dock-item" data-app="maps" data-tooltip="Maps">
+                    <div class="dock-icon" id="dock-maps"></div>
+                </div>
+                <div class="dock-item" data-app="photos" data-tooltip="Photos">
+                    <div class="dock-icon" id="dock-photos"></div>
+                </div>
+                <div class="dock-item" data-app="calendar" data-tooltip="Calendar">
+                    <div class="dock-icon" id="dock-calendar"></div>
+                </div>
+                <div class="dock-item" data-app="notes" data-tooltip="Notes">
+                    <div class="dock-icon" id="dock-notes"></div>
+                </div>
+                <div class="dock-item" data-app="reminders" data-tooltip="Reminders">
+                    <div class="dock-icon" id="dock-reminders"></div>
+                </div>
+                <div class="dock-item" data-app="music" data-tooltip="Music">
+                    <div class="dock-icon" id="dock-music"></div>
+                </div>
+                <div class="dock-item" data-app="appstore" data-tooltip="App Store">
+                    <div class="dock-icon" id="dock-appstore"></div>
+                </div>
+                <div class="dock-item" data-app="settings" data-tooltip="System Settings">
+                    <div class="dock-icon" id="dock-settings"></div>
+                </div>
+                <div class="dock-separator"></div>
+                <div class="dock-item" data-app="terminal" data-tooltip="Terminal">
+                    <div class="dock-icon" id="dock-terminal"></div>
+                </div>
+                <div class="dock-item" data-app="calculator" data-tooltip="Calculator">
+                    <div class="dock-icon" id="dock-calculator"></div>
+                </div>
+                <div class="dock-item dock-trash" data-app="trash" data-tooltip="Trash">
+                    <div class="dock-icon" id="dock-trash"></div>
+                </div>
+            </div>
+            <div id="dock-tooltip"></div>
+        </div>
+
+        <!-- Context Menu -->
+        <div id="context-menu" class="context-menu" style="display:none;"></div>
+
+        <!-- Spotlight -->
+        <div id="spotlight-overlay" style="display:none;">
+            <div id="spotlight">
+                <div class="spotlight-input-wrap">
+                    <svg viewBox="0 0 24 24" width="20" height="20" class="spotlight-search-icon">
+                        <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+                        <line x1="14.5" y1="14.5" x2="20" y2="20" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    <input type="text" id="spotlight-input" placeholder="Spotlight Search" autocomplete="off">
+                </div>
+                <div id="spotlight-results"></div>
+            </div>
+        </div>
+
+        <!-- Launchpad -->
+        <div id="launchpad-overlay" style="display:none;">
+            <div class="launchpad-search-wrap">
+                <input type="text" id="launchpad-search" placeholder="Search" autocomplete="off">
+            </div>
+            <div id="launchpad-grid"></div>
+            <div id="launchpad-dots"></div>
+        </div>
+
+        <!-- Control Center -->
+        <div id="control-center" style="display:none;"></div>
+
+        <!-- Notification Center -->
+        <div id="notification-center" style="display:none;"></div>
+
+        <!-- Apple Menu Dropdown -->
+        <div id="apple-menu-dropdown" class="dropdown-menu" style="display:none;">
+            <div class="dropdown-item"><strong>About This Mac</strong></div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item">System Settings...</div>
+            <div class="dropdown-item">App Store...</div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item">Recent Items</div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item">Force Quit...</div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item">Sleep</div>
+            <div class="dropdown-item">Restart...</div>
+            <div class="dropdown-item" id="shutdown-btn">Shut Down...</div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item" id="lock-screen-btn">Lock Screen</div>
+            <div class="dropdown-item" id="logout-btn">Log Out User...</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/sounds.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/windowManager.js"></script>
+    <script src="js/dock.js"></script>
+    <script src="js/menubar.js"></script>
+    <script src="js/apps.js"></script>
+    <script src="js/desktop.js"></script>
+</body>
+
+</html>

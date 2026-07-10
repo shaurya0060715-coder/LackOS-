@@ -1,0 +1,38 @@
+/* ====== LIQUID GLASS (macOS Tahoe) ======
+   Shared specular-sheen layer for every floating system surface.
+   Surface color/blur/border/shadow already come from the tokens in
+   variables.css; this file only adds the light-bending highlight overlay
+   that gives each panel its "glass" read. */
+
+/* Every other glass surface already has position: fixed/absolute set
+   elsewhere (menubar, windows, menus, tooltip) - only #spotlight lacks
+   one, and needs it so its ::before sheen anchors to its own box
+   instead of the full-screen #spotlight-overlay behind it. */
+#spotlight {
+    position: relative;
+}
+
+#menubar::before,
+.app-window::before,
+#context-menu::before,
+#notification-center::before,
+.toast-notification::before,
+#spotlight::before,
+#control-center::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(130% 80% at 20% 0%, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+/* Full-width bar reads better with a horizontal sheen than a corner glow */
+#menubar::before {
+    background: linear-gradient(115deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.05) 35%, rgba(255,255,255,0) 60%);
+}
+
+.window-titlebar {
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 70%, transparent 100%);
+}

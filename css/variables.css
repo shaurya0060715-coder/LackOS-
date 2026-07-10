@@ -1,0 +1,79 @@
+:root {
+    /* Core Colors */
+    --accent: #007AFF;
+    --accent-hover: #0062CC;
+    --accent-light: rgba(0,122,255,0.15);
+    --red: #FF3B30;
+    --orange: #FF9500;
+    --yellow: #FFCC00;
+    --green: #28CD41;
+    --teal: #59ADC4;
+    --blue: #007AFF;
+    --indigo: #5856D6;
+    --purple: #AF52DE;
+    --pink: #FF2D55;
+    
+    /* Surfaces */
+    --surface-primary: rgba(30,30,30,0.55);
+    --surface-secondary: rgba(40,40,40,0.45);
+    --surface-tertiary: rgba(50,50,50,0.38);
+    --surface-elevated: rgba(44,44,46,0.62);
+    --surface-menu: rgba(36,36,38,0.68);
+    --surface-popover: rgba(40,40,42,0.72);
+    
+    /* Text */
+    --text-primary: rgba(255,255,255,0.95);
+    --text-secondary: rgba(255,255,255,0.65);
+    --text-tertiary: rgba(255,255,255,0.40);
+    --text-disabled: rgba(255,255,255,0.20);
+    
+    /* Borders */
+    --border-light: rgba(255,255,255,0.22);
+    --border-medium: rgba(255,255,255,0.14);
+    --border-strong: rgba(255,255,255,0.32);
+
+    /* Shadows (each includes a glass rim: bright inset top, soft inset bottom) */
+    --shadow-sm: inset 0 1px 0 rgba(255,255,255,0.3), 0 1px 3px rgba(0,0,0,0.15), 0 1px 2px rgba(0,0,0,0.2);
+    --shadow-md: inset 0 1px 0.5px rgba(255,255,255,0.35), inset 0 -1px 0.5px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.15);
+    --shadow-lg: inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -1px 1px rgba(0,0,0,0.15), 0 10px 40px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.2);
+    --shadow-xl: inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -1px 1px rgba(0,0,0,0.18), 0 20px 60px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.25);
+    --shadow-dock: inset 0 1px 1px rgba(255,255,255,0.4), 0 0 0 0.5px rgba(255,255,255,0.15), 0 10px 40px rgba(0,0,0,0.4);
+    --shadow-window: inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -1px 1px rgba(0,0,0,0.15), 0 20px 60px rgba(0,0,0,0.45), 0 0 0 0.5px rgba(255,255,255,0.1);
+
+    /* Blur */
+    --blur-sm: blur(10px) saturate(160%);
+    --blur-md: blur(20px) saturate(180%);
+    --blur-lg: blur(40px) saturate(200%);
+    --blur-xl: blur(60px) saturate(200%);
+    --blur-dock: blur(30px) saturate(220%) brightness(1.08);
+    --blur-menu: blur(50px) saturate(220%) brightness(1.08);
+    --blur-window: blur(40px) saturate(200%) brightness(1.06);
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 22px;
+    --radius-window: 14px;
+    --radius-dock: 22px;
+    --radius-icon: 12px;
+    --radius-squircle: 22%;
+    
+    /* Spacing */
+    --menubar-height: 28px;
+    --dock-height: 68px;
+    --dock-icon-size: 56px;
+    --dock-magnify-size: 86px;
+    --dock-padding: 4px;
+    
+    /* Timing */
+    --spring-fast: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --spring-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    --spring-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 0.15s;
+    --duration-normal: 0.25s;
+    --duration-slow: 0.4s;
+    --duration-slower: 0.6s;
+}

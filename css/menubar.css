@@ -1,0 +1,55 @@
+/* ====== MENU BAR ====== */
+#menubar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--menubar-height);
+    background: var(--surface-primary);
+    backdrop-filter: var(--blur-menu);
+    -webkit-backdrop-filter: var(--blur-menu);
+    border-bottom: 0.5px solid var(--border-medium);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    z-index: 9000;
+    transition: background 0.3s;
+}
+.menubar-left, .menubar-right {
+    display: flex; align-items: center; gap: 1px;
+    height: 100%;
+}
+.menubar-right { gap: 4px; }
+
+.menu-item {
+    padding: 2px 10px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text-primary);
+    border-radius: 4px;
+    cursor: default;
+    height: 22px;
+    display: flex; align-items: center;
+    transition: background 0.1s;
+    white-space: nowrap;
+}
+.menu-item:hover { background: rgba(255,255,255,0.1); }
+.menu-item:active { background: rgba(255,255,255,0.06); }
+.menu-item.apple-menu { padding: 2px 8px; }
+.menu-item.app-name { font-weight: 600; }
+.apple-logo-menu { opacity: 0.9; }
+
+.menubar-icon {
+    width: 26px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    color: var(--text-primary);
+    cursor: default;
+    transition: background 0.1s;
+}
+.menubar-icon:hover { background: rgba(255,255,255,0.1); }
+
+.menubar-text {
+    font-size: 13px; font-weight: 400;
+    color: var(--text-primary);
+    padding: 2px 8px;
+    cursor: default;
+    white-space: nowrap;
+}

@@ -1,0 +1,74 @@
+/* Control Center */
+#control-center {
+    position: fixed;
+    top: calc(var(--menubar-height) + 6px);
+    right: 8px;
+    width: 320px;
+    background: var(--surface-menu);
+    backdrop-filter: var(--blur-menu);
+    -webkit-backdrop-filter: var(--blur-menu);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: 9400;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    animation: ccIn 0.2s var(--ease-out-expo);
+}
+@keyframes ccIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cc-tile {
+    background: rgba(255,255,255,0.06);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    cursor: default;
+    transition: background 0.15s;
+    border: 0.5px solid var(--border-medium);
+}
+.cc-tile:hover { background: rgba(255,255,255,0.09); }
+.cc-tile.active { background: rgba(0,122,255,0.3); border-color: rgba(0,122,255,0.4); }
+.cc-tile-header {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 4px;
+}
+.cc-tile-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+.cc-tile-icon.blue { background: var(--accent); }
+.cc-tile-icon.green { background: var(--green); }
+.cc-tile-icon.purple { background: var(--purple); }
+.cc-tile-icon.orange { background: var(--orange); }
+.cc-tile-title { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.cc-tile-subtitle { font-size: 11px; color: var(--text-tertiary); }
+
+.cc-tile-wide { grid-column: span 2; }
+
+/* Slider */
+.cc-slider-wrap {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 8px;
+}
+.cc-slider-icon { color: var(--text-secondary); }
+.cc-slider {
+    flex: 1; height: 4px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+}
+.cc-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
